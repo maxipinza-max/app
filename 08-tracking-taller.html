@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaufmann · Estado taller</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* OT hero */
+      .ot-hero {
+        margin: 14px 16px 0;
+        background: linear-gradient(
+          135deg,
+          #050505 0%,
+          #0f1115 50%,
+          #1a1d24 100%
+        );
+        border-radius: 22px;
+        padding: 22px 20px 24px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-hero);
+      }
+      .ot-hero::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 173, 239, 0.22) 0%,
+          transparent 65%
+        );
+      }
+      .ot-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0, 173, 239, 0.18);
+        border: 1px solid rgba(0, 173, 239, 0.32);
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        color: #5bcafa;
+        letter-spacing: 0.3px;
+      }
+      .ot-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #5bcafa;
+        animation: pulse 1.6s ease infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .ot-num {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-top: 14px;
+        text-transform: uppercase;
+      }
+      .ot-state-t {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        margin-top: 4px;
+      }
+      .ot-eta {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .ot-eta b {
+        color: #fff;
+        font-weight: 800;
+      }
+      .ot-veh-row {
+        margin-top: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .ot-veh-img {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: #1a1d24 url("assets/clase-e-hero.jpg") center/cover;
+        flex-shrink: 0;
+      }
+      .ot-veh-t {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.2px;
+      }
+      .ot-veh-s {
+        font-size: 10.5px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 1px;
+      }
+
+      /* Timeline */
+      .timeline {
+        margin: 14px 16px 0;
+        background: var(--surface);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: 18px 16px 8px;
+        box-shadow: var(--shadow-card);
+      }
+      .tl-step {
+        display: flex;
+        gap: 14px;
+        padding-bottom: 18px;
+        position: relative;
+      }
+      .tl-step:last-child {
+        padding-bottom: 0;
+      }
+      .tl-step::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 26px;
+        bottom: 0;
+        width: 2px;
+        background: var(--border);
+      }
+      .tl-step:last-child::before {
+        display: none;
+      }
+      .tl-step.done::before {
+        background: var(--success);
+      }
+      .tl-step.active::before {
+        background: linear-gradient(
+          180deg,
+          var(--primary) 0%,
+          var(--border) 100%
+        );
+      }
+
+      .tl-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--surface-sunken);
+        border: 2px solid var(--border-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        z-index: 2;
+      }
+      .tl-dot svg {
+        width: 12px;
+        height: 12px;
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tl-step.done .tl-dot {
+        background: var(--success);
+        border-color: var(--success);
+      }
+      .tl-step.done .tl-dot svg {
+        stroke: #fff;
+      }
+      .tl-step.active .tl-dot {
+        background: var(--primary);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 6px rgba(0, 173, 239, 0.16);
+      }
+      .tl-step.active .tl-dot svg {
+        stroke: #fff;
+      }
+      .tl-info {
+        flex: 1;
+        padding-top: 1px;
+      }
+      .tl-t {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.2px;
+      }
+      .tl-step.done .tl-t {
+        color: var(--text-secondary);
+      }
+      .tl-d {
+        font-size: 11.5px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+        line-height: 1.4;
+      }
+      .tl-time {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      /* Technician card */
+      .tech-card {
+        margin: 14px 16px 0;
+        background: var(--surface);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--shadow-card);
+      }
+      .tech-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6d4fc1, #a47dd7);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .tech-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0, 173, 239, 0.32);
+      }
+      .tech-btn svg {
+        stroke: #fff;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        width: 18px;
+        height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="ic-home" viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+        <symbol id="ic-car" viewBox="0 0 24 24">
+          <path
+            d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-4h10l2 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"
+          />
+          <circle cx="7.5" cy="17.5" r="2.5" />
+          <circle cx="16.5" cy="17.5" r="2.5" />
+        </symbol>
+        <symbol id="ic-cart" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path
+            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+          />
+        </symbol>
+        <symbol id="ic-wrench" viewBox="0 0 24 24">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+          />
+        </symbol>
+        <symbol id="ic-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+          />
+        </symbol>
+        <symbol id="ic-back" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </symbol>
+        <symbol id="ic-check" viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12" />
+        </symbol>
+        <symbol id="ic-dot" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+        </symbol>
+        <symbol id="ic-msg" viewBox="0 0 24 24">
+          <path
+            d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="page-frame-wrap">
+      <div class="device">
+        <div class="island"></div>
+        <div class="device-scr">
+          <div class="sbar">
+            <span>9:41</span>
+            <div class="s-icons">
+              <div class="bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+              <div class="batt-ic"><div class="batt-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="nbar">
+            <button class="back-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <use href="#ic-back" />
+              </svg>
+            </button>
+            <div class="nbar-page-title">Mi taller</div>
+          </div>
+
+          <div class="body with-bnav-pad">
+            <!-- OT Hero -->
+            <div class="ot-hero">
+              <span class="ot-status-pill">
+                <span class="ot-status-dot"></span>
+                EN PROCESO
+              </span>
+              <div class="ot-num">Orden de trabajo · OT #44823</div>
+              <div class="ot-state-t">En diagnóstico</div>
+              <div class="ot-eta">
+                Estimado de entrega: <b>hoy a las 17:30</b> · faltan ~3 horas
+              </div>
+              <div class="ot-veh-row">
+                <div class="ot-veh-img"></div>
+                <div style="flex: 1">
+                  <div class="ot-veh-t">Mercedes-Benz E 200 · SC-SS29</div>
+                  <div class="ot-veh-s">Mantención 30.000 km · Las Condes</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="sec-hdr"><span class="sec-t">Progreso</span></div>
+            <div class="timeline">
+              <div class="tl-step done">
+                <div class="tl-dot">
+                  <svg viewBox="0 0 24 24"><use href="#ic-check" /></svg>
+                </div>
+                <div class="tl-info">
+                  <div class="tl-t">Recepción del vehículo</div>
+                  <div class="tl-d">
+                    Vehículo recibido por el asesor de servicio.
+                  </div>
+                  <div class="tl-time">Hoy · 09:15</div>
+                </div>
+              </div>
+              <div class="tl-step done">
+                <div class="tl-dot">
+                  <svg viewBox="0 0 24 24"><use href="#ic-check" /></svg>
+                </div>
+                <div class="tl-info">
+                  <div class="tl-t">Asignación a técnico</div>
+                  <div class="tl-d">Asignado a Roberto M. · Box 4</div>
+                  <div class="tl-time">Hoy · 09:42</div>
+                </div>
+              </div>
+              <div class="tl-step active">
+                <div class="tl-dot">
+                  <svg viewBox="0 0 24 24"><use href="#ic-dot" /></svg>
+                </div>
+                <div class="tl-info">
+                  <div class="tl-t">Diagnóstico y servicio</div>
+                  <div class="tl-d">
+                    Realizando revisión 50 puntos + cambio de aceite y filtros.
+                  </div>
+                  <div class="tl-time">En curso · iniciado 10:30</div>
+                </div>
+              </div>
+              <div class="tl-step">
+                <div class="tl-dot"></div>
+                <div class="tl-info">
+                  <div class="tl-t" style="color: var(--text-tertiary)">
+                    Control de calidad
+                  </div>
+                  <div class="tl-d">
+                    Inspección final por el supervisor de taller.
+                  </div>
+                </div>
+              </div>
+              <div class="tl-step">
+                <div class="tl-dot"></div>
+                <div class="tl-info">
+                  <div class="tl-t" style="color: var(--text-tertiary)">
+                    Listo para retirar
+                  </div>
+                  <div class="tl-d">
+                    Te avisaremos cuando tu vehículo esté listo.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technician -->
+            <div class="sec-hdr">
+              <span class="sec-t">Tu técnico asignado</span>
+            </div>
+            <div class="tech-card">
+              <div class="tech-avatar">RM</div>
+              <div style="flex: 1">
+                <div
+                  style="
+                    font-size: 14px;
+                    font-weight: 800;
+                    color: var(--text-primary);
+                    letter-spacing: -0.2px;
+                  "
+                >
+                  Roberto Mardones
+                </div>
+                <div
+                  style="
+                    font-size: 11.5px;
+                    color: var(--text-secondary);
+                    margin-top: 1px;
+                  "
+                >
+                  Técnico certificado MB · 12 años de experiencia
+                </div>
+              </div>
+              <div class="tech-btn">
+                <svg viewBox="0 0 24 24"><use href="#ic-msg" /></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="bnav">
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-home" /></svg
+              ><span class="tab-label">Inicio</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-car" /></svg
+              ><span class="tab-label">Mis Autos</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-cart" /></svg
+              ><span class="tab-label">Tienda</span>
+            </button>
+            <button class="tab on">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-wrench" /></svg
+              ><span class="tab-label">Servicios</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-phone" /></svg
+              ><span class="tab-label">Contactar</span>
+            </button>
+          </div>
+          <div class="home-indic"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

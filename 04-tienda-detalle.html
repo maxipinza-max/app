@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaufmann · Detalle producto</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .pdp-hero {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          170deg,
+          #e5f6fe 0%,
+          #c7e9fa 65%,
+          #a6d9f2 100%
+        );
+      }
+      .pdp-hero img {
+        position: absolute;
+        right: -40px;
+        bottom: -10px;
+        width: 380px;
+        height: 240px;
+        object-fit: cover;
+        object-position: center;
+        filter: drop-shadow(0 22px 28px rgba(0, 30, 60, 0.18));
+        mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000 18%,
+          #000 100%
+        );
+      }
+      .pdp-eyebrow {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        color: #0090c8;
+        text-transform: uppercase;
+      }
+
+      .pdp-body {
+        background: var(--bg);
+        padding: 22px 18px 24px;
+        border-radius: 24px 24px 0 0;
+        margin-top: -24px;
+        position: relative;
+      }
+      .pdp-cat {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .pdp-t {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.5px;
+        margin-top: 4px;
+        line-height: 1.15;
+      }
+      .pdp-meta {
+        display: flex;
+        gap: 14px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .pdp-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .pdp-meta-item svg {
+        stroke: var(--text-tertiary);
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .pdp-price-card {
+        margin-top: 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .pdp-price-l {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .pdp-price {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.8px;
+        margin-top: 2px;
+      }
+      .pdp-price-iva {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        margin-top: 2px;
+      }
+
+      .pdp-section {
+        margin-top: 22px;
+      }
+      .pdp-section-t {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.3px;
+        margin-bottom: 10px;
+      }
+      .incl-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 6px 16px;
+        box-shadow: var(--shadow-card);
+      }
+      .incl-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .incl-row:last-child {
+        border-bottom: none;
+      }
+      .incl-check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--success-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .incl-check svg {
+        stroke: var(--success);
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        width: 12px;
+        height: 12px;
+      }
+      .incl-t {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .incl-d {
+        font-size: 11.5px;
+        color: var(--text-secondary);
+        margin-top: 1px;
+      }
+
+      .pdp-vehicle {
+        margin-top: 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--shadow-card);
+      }
+      .pdp-vehicle-img {
+        width: 52px;
+        height: 52px;
+        border-radius: 11px;
+        background: #1a1d24 url("assets/clase-e-hero.jpg") center/cover;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="ic-home" viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+        <symbol id="ic-car" viewBox="0 0 24 24">
+          <path
+            d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-4h10l2 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"
+          />
+          <circle cx="7.5" cy="17.5" r="2.5" />
+          <circle cx="16.5" cy="17.5" r="2.5" />
+        </symbol>
+        <symbol id="ic-cart" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path
+            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+          />
+        </symbol>
+        <symbol id="ic-wrench" viewBox="0 0 24 24">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+          />
+        </symbol>
+        <symbol id="ic-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+          />
+        </symbol>
+        <symbol id="ic-back" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </symbol>
+        <symbol id="ic-check" viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12" />
+        </symbol>
+        <symbol id="ic-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </symbol>
+        <symbol id="ic-shield" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </symbol>
+        <symbol id="ic-share" viewBox="0 0 24 24">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="page-frame-wrap">
+      <div class="device">
+        <div class="island"></div>
+        <div class="device-scr">
+          <div class="sbar">
+            <span>9:41</span>
+            <div class="s-icons">
+              <div class="bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+              <div class="batt-ic"><div class="batt-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="nbar">
+            <button class="back-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <use href="#ic-back" />
+              </svg>
+            </button>
+            <div class="nbar-page-title">Detalle</div>
+            <div class="nav-right">
+              <button class="nav-icon-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                  <use href="#ic-share" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="body no-bnav-pad" style="padding-bottom: 110px">
+            <!-- HERO -->
+            <div class="pdp-hero">
+              <span class="pdp-eyebrow">Mantención programada</span>
+              <img src="assets/mercedes-glc.jpg" alt="Mercedes service" />
+            </div>
+
+            <div class="pdp-body">
+              <div class="pdp-cat">Servicio oficial Kaufmann</div>
+              <div class="pdp-t">Mantención 30.000 km</div>
+
+              <div class="pdp-meta">
+                <div class="pdp-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24">
+                    <use href="#ic-clock" />
+                  </svg>
+                  <span>2h 30min</span>
+                </div>
+                <div class="pdp-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24">
+                    <use href="#ic-shield" />
+                  </svg>
+                  <span>Garantía 12 meses</span>
+                </div>
+                <div class="pdp-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24">
+                    <use href="#ic-check" />
+                  </svg>
+                  <span>Repuestos originales</span>
+                </div>
+              </div>
+
+              <!-- Price card -->
+              <div class="pdp-price-card">
+                <div>
+                  <div class="pdp-price-l">Precio total</div>
+                  <div class="pdp-price">$280.000</div>
+                  <div class="pdp-price-iva">IVA incluido</div>
+                </div>
+                <span class="chip chip-success">Mejor precio</span>
+              </div>
+
+              <!-- Vehicle -->
+              <div class="pdp-vehicle">
+                <div class="pdp-vehicle-img"></div>
+                <div style="flex: 1">
+                  <div
+                    style="
+                      font-size: 10.5px;
+                      color: var(--text-tertiary);
+                      font-weight: 700;
+                      letter-spacing: 0.5px;
+                      text-transform: uppercase;
+                    "
+                  >
+                    Servicio para
+                  </div>
+                  <div
+                    style="
+                      font-size: 14px;
+                      font-weight: 800;
+                      color: var(--text-primary);
+                      margin-top: 2px;
+                      letter-spacing: -0.2px;
+                    "
+                  >
+                    Mercedes-Benz E 200 · 2023
+                  </div>
+                  <div
+                    style="
+                      font-size: 11.5px;
+                      color: var(--text-secondary);
+                      margin-top: 1px;
+                    "
+                  >
+                    Patente SC-SS29 · 24.580 km
+                  </div>
+                </div>
+              </div>
+
+              <!-- Includes -->
+              <div class="pdp-section">
+                <div class="pdp-section-t">¿Qué incluye?</div>
+                <div class="incl-list">
+                  <div class="incl-row">
+                    <div class="incl-check">
+                      <svg viewBox="0 0 24 24"><use href="#ic-check" /></svg>
+                    </div>
+                    <div>
+                      <div class="incl-t">Cambio de aceite y filtro</div>
+                      <div class="incl-d">
+                        Aceite original MB 5W30 sintético · 6.5 litros
+                      </div>
+                    </div>
+                  </div>
+                  <div class="incl-row">
+                    <div class="incl-check">
+                      <svg viewBox="0 0 24 24"><use href="#ic-check" /></svg>
+                    </div>
+                    <div>
+                      <div class="incl-t">Reemplazo de filtros</div>
+                      <div class="incl-d">Aire, polen y combustible</div>
+                    </div>
+                  </div>
+                  <div class="incl-row">
+                    <div class="incl-check">
+                      <svg viewBox="0 0 24 24"><use href="#ic-check" /></svg>
+                    </div>
+                    <div>
+                      <div class="incl-t">Revisión 50 puntos</div>
+                      <div class="incl-d">
+                        Diagnóstico computarizado completo
+                      </div>
+                    </div>
+                  </div>
+                  <div class="incl-row">
+                    <div class="incl-check">
+                      <svg viewBox="0 0 24 24"><use href="#ic-check" /></svg>
+                    </div>
+                    <div>
+                      <div class="incl-t">Lavado de cortesía</div>
+                      <div class="incl-d">Entregamos tu auto impecable</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky action bar -->
+          <div class="action-bar">
+            <button class="btn btn-primary btn-block btn-lg">
+              Continuar — $280.000
+            </button>
+          </div>
+          <div class="home-indic"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

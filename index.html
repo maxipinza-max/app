@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaufmann · Store Mockups · Mayo 2026</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+          "Segoe UI", Roboto, sans-serif;
+        background:
+          radial-gradient(
+            1200px 800px at 20% 0%,
+            rgba(0, 173, 239, 0.1) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 600px at 95% 100%,
+            rgba(0, 30, 60, 0.18) 0%,
+            transparent 60%
+          ),
+          #0a0c10;
+        color: #fff;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .hero {
+        padding: 56px 48px 32px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .hero-brand {
+        font-family: "Times New Roman", Georgia, serif;
+        font-size: 20px;
+        letter-spacing: 8px;
+        color: #fff;
+        margin-bottom: 18px;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.18);
+      }
+      .hero-title {
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        line-height: 1.05;
+        max-width: 760px;
+      }
+      .hero-title .em {
+        color: #00adef;
+      }
+      .hero-sub {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 14px;
+        line-height: 1.55;
+        max-width: 640px;
+      }
+      .hero-meta {
+        margin-top: 26px;
+        display: flex;
+        gap: 22px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .hero-meta b {
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .grid-wrap {
+        padding: 36px 48px 72px;
+      }
+      .grid-title {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.42);
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 36px 28px;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+      }
+      .tile-frame {
+        width: 100%;
+        aspect-ratio: 9 / 19.5;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #0b0b0e;
+        position: relative;
+        box-shadow:
+          0 30px 60px -25px rgba(0, 30, 60, 0.55),
+          0 0 0 1px rgba(255, 255, 255, 0.04);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .tile:hover .tile-frame {
+        transform: translateY(-6px);
+        box-shadow:
+          0 40px 70px -25px rgba(0, 30, 60, 0.65),
+          0 0 0 1px rgba(0, 173, 239, 0.18);
+      }
+      .tile-frame iframe {
+        width: 1400px;
+        height: 900px;
+        border: none;
+        transform-origin: 0 0;
+        transform: scale(0.235); /* will visually fit phone at this scale */
+        pointer-events: none;
+      }
+      .tile-meta {
+        margin-top: 14px;
+        text-align: center;
+      }
+      .tile-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        background: rgba(0, 173, 239, 0.18);
+        color: #5bcafa;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 800;
+        margin-right: 8px;
+      }
+      .tile-t {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+      .tile-d {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 4px;
+        font-weight: 500;
+      }
+      footer {
+        padding: 24px 48px 36px;
+        text-align: center;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.35);
+        letter-spacing: 0.4px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(0, 173, 239, 0.14);
+        border: 1px solid rgba(0, 173, 239, 0.28);
+        color: #5bcafa;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #5bcafa;
+      }
+
+      @media (max-width: 720px) {
+        .hero {
+          padding: 36px 24px 24px;
+        }
+        .hero-title {
+          font-size: 30px;
+        }
+        .grid-wrap {
+          padding: 24px 24px 56px;
+        }
+        .grid {
+          gap: 28px 16px;
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="hero-brand">KAUFMANN</div>
+      <span class="pill"
+        ><span class="pill-dot"></span>Store Mockups · Mayo 2026</span
+      >
+      <div class="hero-title">
+        Kaufmann App<br />
+        <span class="em">screenshots para App Store y Google Play.</span>
+      </div>
+      <div class="hero-sub">
+        13 pantallas marketing-grade que muestran toda la propuesta de valor: tu
+        Mercedes, tu taller, tu tienda — todo en una app. Diseñado para validar
+        con Max y enviar a las tiendas oficiales.
+      </div>
+      <div class="hero-meta">
+        <div><b>13</b> mockups</div>
+        <div><b>iPhone 15 Pro</b> 390 × 844</div>
+        <div><b>Paleta</b> #00ADEF (DEC-026)</div>
+        <div><b>Standalone</b> · sin red</div>
+      </div>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="grid-title">Pantallas · Tap para ver tamaño completo</div>
+
+      <div class="grid">
+        <a href="01-login.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="01-login.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">1</span><span class="tile-t">Login</span>
+            </div>
+            <div class="tile-d">RUT + Face ID (DEC-009 · DEC-029)</div>
+          </div>
+        </a>
+
+        <a href="02-home.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="02-home.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">2</span><span class="tile-t">Inicio</span>
+            </div>
+            <div class="tile-d">Dashboard big-boxes (DEC-018)</div>
+          </div>
+        </a>
+
+        <a href="03-tienda-catalogo.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="03-tienda-catalogo.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">3</span
+              ><span class="tile-t">Tienda · Catálogo</span>
+            </div>
+            <div class="tile-d">
+              Servicios + repuestos filtrados por vehículo
+            </div>
+          </div>
+        </a>
+
+        <a href="04-tienda-detalle.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="04-tienda-detalle.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">4</span
+              ><span class="tile-t">Tienda · Detalle</span>
+            </div>
+            <div class="tile-d">Mantención 30.000 km · qué incluye</div>
+          </div>
+        </a>
+
+        <a href="05-tienda-checkout.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="05-tienda-checkout.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">5</span
+              ><span class="tile-t">Tienda · Checkout</span>
+            </div>
+            <div class="tile-d">Resumen + sucursal + método de pago</div>
+          </div>
+        </a>
+
+        <a href="06-mi-vehiculo.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="06-mi-vehiculo.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">6</span
+              ><span class="tile-t">Mi vehículo</span>
+            </div>
+            <div class="tile-d">Hero photography Mercedes-Benz E 200</div>
+          </div>
+        </a>
+
+        <a href="07-agenda.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="07-agenda.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">7</span
+              ><span class="tile-t">Agendar servicio</span>
+            </div>
+            <div class="tile-d">Sucursal · calendario · horarios</div>
+          </div>
+        </a>
+
+        <a href="08-tracking-taller.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="08-tracking-taller.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">8</span
+              ><span class="tile-t">Mi taller</span>
+            </div>
+            <div class="tile-d">Tracking OT #44823 en vivo</div>
+          </div>
+        </a>
+
+        <a href="09-facturas.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="09-facturas.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">9</span
+              ><span class="tile-t">Facturas</span>
+            </div>
+            <div class="tile-d">Information-focused (DEC-020)</div>
+          </div>
+        </a>
+
+        <a href="10-sucursales.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="10-sucursales.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">10</span
+              ><span class="tile-t">Sucursales</span>
+            </div>
+            <div class="tile-d">Mapa Santiago · 6 puntos Kaufmann</div>
+          </div>
+        </a>
+
+        <a href="11-notificaciones.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="11-notificaciones.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">11</span
+              ><span class="tile-t">Notificaciones</span>
+            </div>
+            <div class="tile-d">Push activas + historial</div>
+          </div>
+        </a>
+
+        <a href="12-perfil.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="12-perfil.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">12</span><span class="tile-t">Perfil</span>
+            </div>
+            <div class="tile-d">Cliente desde 2021 · 2 vehículos</div>
+          </div>
+        </a>
+
+        <a href="13-svc24.html" class="tile" target="_blank">
+          <div class="tile-frame">
+            <iframe src="13-svc24.html" scrolling="no"></iframe>
+          </div>
+          <div class="tile-meta">
+            <div>
+              <span class="tile-num">13</span
+              ><span class="tile-t">Servicio 24</span>
+            </div>
+            <div class="tile-d">Emergencia · auxilio 24/7</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      Grupo Kaufmann · Mockups marketing-grade · Mayo 2026 · Diseño app móvil
+      iOS + Android
+    </footer>
+  </body>
+</html>

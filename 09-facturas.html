@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaufmann · Facturas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Summary tiles */
+      .fact-summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 14px 16px 0;
+      }
+      .fact-tile {
+        background: var(--surface);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: 14px;
+        box-shadow: var(--shadow-card);
+      }
+      .fact-tile-l {
+        font-size: 10.5px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .fact-tile-v {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-top: 4px;
+        letter-spacing: -0.4px;
+      }
+      .fact-tile-s {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-top: 1px;
+        font-weight: 600;
+      }
+      .fact-tile.danger .fact-tile-v {
+        color: var(--danger);
+      }
+
+      /* Filter tabs */
+      .filter-tabs {
+        display: flex;
+        gap: 6px;
+        padding: 14px 16px 4px;
+        overflow-x: auto;
+      }
+      .filter-tab {
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        flex-shrink: 0;
+      }
+      .filter-tab.on {
+        background: #0a0a0a;
+        color: #fff;
+        border-color: #0a0a0a;
+      }
+      .filter-tab-c {
+        background: var(--surface-sunken);
+        color: var(--text-tertiary);
+        border-radius: 999px;
+        padding: 1px 6px;
+        font-size: 10px;
+        font-weight: 800;
+        margin-left: 4px;
+      }
+      .filter-tab.on .filter-tab-c {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+      }
+
+      /* Invoice card — DEC-020 info-focused */
+      .inv-list {
+        padding: 8px 16px 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .inv {
+        background: var(--surface);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+      .inv-head {
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .inv-num {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .inv-t {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.2px;
+        margin-top: 2px;
+        line-height: 1.25;
+      }
+      .inv-d {
+        font-size: 11.5px;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+      .inv-body {
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .inv-amt-l {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .inv-amt {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.5px;
+        margin-top: 2px;
+      }
+      .inv-amt.danger {
+        color: var(--danger);
+      }
+      .inv-foot {
+        padding: 10px 16px;
+        background: var(--surface-alt);
+        display: flex;
+        gap: 6px;
+        border-top: 1px solid var(--border);
+      }
+      .inv-btn {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .inv-btn.primary {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+        box-shadow: 0 4px 10px rgba(0, 173, 239, 0.32);
+      }
+      .inv-btn svg {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .inv-btn:not(.primary) svg {
+        stroke: var(--text-primary);
+      }
+      .inv-btn.primary svg {
+        stroke: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="ic-home" viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+        <symbol id="ic-car" viewBox="0 0 24 24">
+          <path
+            d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-4h10l2 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"
+          />
+          <circle cx="7.5" cy="17.5" r="2.5" />
+          <circle cx="16.5" cy="17.5" r="2.5" />
+        </symbol>
+        <symbol id="ic-cart" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path
+            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+          />
+        </symbol>
+        <symbol id="ic-wrench" viewBox="0 0 24 24">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+          />
+        </symbol>
+        <symbol id="ic-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+          />
+        </symbol>
+        <symbol id="ic-back" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </symbol>
+        <symbol id="ic-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </symbol>
+        <symbol id="ic-eye" viewBox="0 0 24 24">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="ic-filter" viewBox="0 0 24 24">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+        </symbol>
+        <symbol id="ic-file" viewBox="0 0 24 24">
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+          />
+          <polyline points="14 2 14 8 20 8" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="page-frame-wrap">
+      <div class="device">
+        <div class="island"></div>
+        <div class="device-scr">
+          <div class="sbar">
+            <span>9:41</span>
+            <div class="s-icons">
+              <div class="bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+              <div class="batt-ic"><div class="batt-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="nbar">
+            <button class="back-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <use href="#ic-back" />
+              </svg>
+            </button>
+            <div class="nbar-page-title">Facturas</div>
+            <div class="nav-right">
+              <button class="nav-icon-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                  <use href="#ic-filter" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="body with-bnav-pad">
+            <!-- Summary tiles -->
+            <div class="fact-summary">
+              <div class="fact-tile">
+                <div class="fact-tile-l">Pagadas 2026</div>
+                <div class="fact-tile-v">$1.842.500</div>
+                <div class="fact-tile-s">12 facturas</div>
+              </div>
+              <div class="fact-tile danger">
+                <div class="fact-tile-l">Pendientes</div>
+                <div class="fact-tile-v">$182.490</div>
+                <div class="fact-tile-s">1 factura · vence 22 may</div>
+              </div>
+            </div>
+
+            <!-- Filter tabs -->
+            <div class="filter-tabs">
+              <div class="filter-tab on">
+                Todas <span class="filter-tab-c">13</span>
+              </div>
+              <div class="filter-tab">
+                Pendientes <span class="filter-tab-c">1</span>
+              </div>
+              <div class="filter-tab">
+                Pagadas <span class="filter-tab-c">12</span>
+              </div>
+              <div class="filter-tab">Anuladas</div>
+            </div>
+
+            <!-- Section title -->
+            <div class="sec-hdr"><span class="sec-t">Recientes</span></div>
+
+            <div class="inv-list">
+              <!-- Pending invoice -->
+              <div class="inv">
+                <div class="inv-head">
+                  <div>
+                    <div class="inv-num">Factura electrónica · N° 2847291</div>
+                    <div class="inv-t">Mantención 20.000 km</div>
+                    <div class="inv-d">
+                      Mercedes-Benz E 200 · SC-SS29 · Kaufmann Las Condes
+                    </div>
+                  </div>
+                  <span class="chip chip-danger">Pendiente</span>
+                </div>
+                <div class="inv-body">
+                  <div>
+                    <div class="inv-amt-l">Total</div>
+                    <div class="inv-amt danger">$182.490</div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="inv-amt-l">Vence</div>
+                    <div
+                      style="
+                        font-size: 13px;
+                        font-weight: 800;
+                        color: var(--danger);
+                        margin-top: 2px;
+                      "
+                    >
+                      22 mayo
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-tertiary)">
+                      en 3 días
+                    </div>
+                  </div>
+                </div>
+                <div class="inv-foot">
+                  <button class="inv-btn">
+                    <svg viewBox="0 0 24 24"><use href="#ic-eye" /></svg>Ver
+                    detalle
+                  </button>
+                  <button class="inv-btn primary">Pagar ahora</button>
+                </div>
+              </div>
+
+              <!-- Paid 1 -->
+              <div class="inv">
+                <div class="inv-head">
+                  <div>
+                    <div class="inv-num">Factura electrónica · N° 2845118</div>
+                    <div class="inv-t">Cambio de pastillas de freno</div>
+                    <div class="inv-d">
+                      Mercedes-Benz E 200 · SC-SS29 · Kaufmann Las Condes
+                    </div>
+                  </div>
+                  <span class="chip chip-success">Pagada</span>
+                </div>
+                <div class="inv-body">
+                  <div>
+                    <div class="inv-amt-l">Total</div>
+                    <div class="inv-amt">$112.900</div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="inv-amt-l">Fecha</div>
+                    <div
+                      style="
+                        font-size: 13px;
+                        font-weight: 800;
+                        color: var(--text-primary);
+                        margin-top: 2px;
+                      "
+                    >
+                      8 abril 2026
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-tertiary)">
+                      Webpay · VISA •••• 4827
+                    </div>
+                  </div>
+                </div>
+                <div class="inv-foot">
+                  <button class="inv-btn">
+                    <svg viewBox="0 0 24 24"><use href="#ic-eye" /></svg>Ver
+                    detalle
+                  </button>
+                  <button class="inv-btn">
+                    <svg viewBox="0 0 24 24"><use href="#ic-download" /></svg
+                    >Descargar PDF
+                  </button>
+                </div>
+              </div>
+
+              <!-- Paid 2 -->
+              <div class="inv">
+                <div class="inv-head">
+                  <div>
+                    <div class="inv-num">Factura electrónica · N° 2842977</div>
+                    <div class="inv-t">Mantención 15.000 km</div>
+                    <div class="inv-d">
+                      Mercedes-Benz E 200 · SC-SS29 · Kaufmann Las Condes
+                    </div>
+                  </div>
+                  <span class="chip chip-success">Pagada</span>
+                </div>
+                <div class="inv-body">
+                  <div>
+                    <div class="inv-amt-l">Total</div>
+                    <div class="inv-amt">$245.700</div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="inv-amt-l">Fecha</div>
+                    <div
+                      style="
+                        font-size: 13px;
+                        font-weight: 800;
+                        color: var(--text-primary);
+                        margin-top: 2px;
+                      "
+                    >
+                      12 enero 2026
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-tertiary)">
+                      Transferencia BCI
+                    </div>
+                  </div>
+                </div>
+                <div class="inv-foot">
+                  <button class="inv-btn">
+                    <svg viewBox="0 0 24 24"><use href="#ic-eye" /></svg>Ver
+                    detalle
+                  </button>
+                  <button class="inv-btn">
+                    <svg viewBox="0 0 24 24"><use href="#ic-download" /></svg
+                    >Descargar PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bnav">
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-home" /></svg
+              ><span class="tab-label">Inicio</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-car" /></svg
+              ><span class="tab-label">Mis Autos</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-cart" /></svg
+              ><span class="tab-label">Tienda</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-wrench" /></svg
+              ><span class="tab-label">Servicios</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-phone" /></svg
+              ><span class="tab-label">Contactar</span>
+            </button>
+          </div>
+          <div class="home-indic"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

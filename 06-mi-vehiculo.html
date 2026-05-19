@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaufmann · Mi vehículo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .v-hero {
+        position: relative;
+        height: 380px;
+        background: #0a0a0a;
+        overflow: hidden;
+      }
+      .v-hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+      }
+      .v-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.45) 0%,
+          transparent 25%,
+          transparent 55%,
+          rgba(0, 0, 0, 0.65) 85%,
+          #050608 100%
+        );
+        z-index: 1;
+      }
+      .v-hero-content {
+        position: absolute;
+        inset: 0;
+        padding: 24px 22px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+        z-index: 2;
+      }
+      .v-eyebrow {
+        font-size: 10.5px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 800;
+      }
+      .v-plate-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(10px);
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+      }
+      .v-bottom-block {
+      }
+      .v-mdl {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        line-height: 1.05;
+        max-width: 280px;
+      }
+      .v-mdl .accent {
+        color: #fff;
+      }
+      .v-yr {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 6px;
+        font-weight: 600;
+      }
+
+      /* Stats strip */
+      .stats {
+        background: var(--surface);
+        margin: -20px 16px 0;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        padding: 16px;
+        display: flex;
+        align-items: stretch;
+        box-shadow: var(--shadow-elev);
+        position: relative;
+        z-index: 5;
+      }
+      .stat {
+        flex: 1;
+        padding: 0 6px;
+      }
+      .stat-l {
+        font-size: 10.5px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .stat-v {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.4px;
+        margin-top: 4px;
+      }
+      .stat-s {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-top: 1px;
+      }
+      .stat-divider {
+        width: 1px;
+        background: var(--border);
+      }
+
+      /* Progress to next service */
+      .progress-card {
+        margin: 14px 16px 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--shadow-card);
+      }
+      .pc-h-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .pc-ic {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pc-ic svg {
+        stroke: var(--primary);
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        width: 18px;
+        height: 18px;
+      }
+      .pc-t {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.2px;
+      }
+      .pc-s {
+        font-size: 11.5px;
+        color: var(--text-secondary);
+        margin-top: 1px;
+      }
+      .pc-bar {
+        height: 8px;
+        background: var(--surface-sunken);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .pc-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00adef, #0073c7);
+        border-radius: 999px;
+        width: 82%;
+      }
+      .pc-foot {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--text-tertiary);
+        font-weight: 700;
+      }
+
+      /* Action grid */
+      .action-grid {
+        margin: 14px 16px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .act-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 14px 12px;
+        box-shadow: var(--shadow-card);
+      }
+      .act-card .ibx {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .act-card .ibx svg {
+        width: 18px;
+        height: 18px;
+      }
+      .act-t {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-top: 12px;
+        letter-spacing: -0.2px;
+      }
+      .act-d {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+      }
+
+      /* Documents list */
+      .doc-list {
+        margin: 14px 16px 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 4px 14px;
+        box-shadow: var(--shadow-card);
+      }
+      .doc-row {
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .doc-row:last-child {
+        border-bottom: none;
+      }
+      .doc-t {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .doc-s {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-top: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="ic-home" viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+        <symbol id="ic-car" viewBox="0 0 24 24">
+          <path
+            d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-4h10l2 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"
+          />
+          <circle cx="7.5" cy="17.5" r="2.5" />
+          <circle cx="16.5" cy="17.5" r="2.5" />
+        </symbol>
+        <symbol id="ic-cart" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path
+            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+          />
+        </symbol>
+        <symbol id="ic-wrench" viewBox="0 0 24 24">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+          />
+        </symbol>
+        <symbol id="ic-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+          />
+        </symbol>
+        <symbol id="ic-back" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </symbol>
+        <symbol id="ic-edit" viewBox="0 0 24 24">
+          <path
+            d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+          />
+          <polygon points="18.5 2.5 21.5 5.5 12 15 9 15 9 12 18.5 2.5" />
+        </symbol>
+        <symbol id="ic-tool" viewBox="0 0 24 24">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+          />
+        </symbol>
+        <symbol id="ic-cal" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </symbol>
+        <symbol id="ic-file" viewBox="0 0 24 24">
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+          />
+          <polyline points="14 2 14 8 20 8" />
+        </symbol>
+        <symbol id="ic-shield" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </symbol>
+        <symbol id="ic-chevr" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6" />
+        </symbol>
+        <symbol id="ic-bell" viewBox="0 0 24 24">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="page-frame-wrap">
+      <div class="device">
+        <div class="island"></div>
+        <div class="device-scr">
+          <!-- Status bar over photo (white) -->
+          <div
+            class="sbar"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              background: transparent;
+              z-index: 4;
+            "
+          >
+            <span>9:41</span>
+            <div class="s-icons">
+              <div class="bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+              <div class="batt-ic"><div class="batt-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="body no-bnav-pad" style="padding-bottom: 96px">
+            <!-- Hero -->
+            <div class="v-hero">
+              <img src="assets/clase-e-hero.jpg" alt="Mercedes-Benz E 200" />
+              <div class="v-hero-overlay"></div>
+              <div class="v-hero-content">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-top: 56px;
+                  "
+                >
+                  <div>
+                    <div class="v-eyebrow">Mi vehículo</div>
+                  </div>
+                  <button
+                    class="back-btn"
+                    style="
+                      background: rgba(255, 255, 255, 0.14);
+                      border-color: rgba(255, 255, 255, 0.22);
+                    "
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <use href="#ic-edit" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="v-bottom-block">
+                  <div class="v-plate-pill">SC · SS29</div>
+                  <div class="v-mdl" style="margin-top: 14px">
+                    Mercedes-Benz<br /><span class="accent">E 200</span>
+                  </div>
+                  <div class="v-yr">2023 · Particular · Negro Obsidiana</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats strip -->
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-l">Kilometraje</div>
+                <div class="stat-v">24.580</div>
+                <div class="stat-s">km</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat">
+                <div class="stat-l">Permiso</div>
+                <div class="stat-v">Mar 2026</div>
+                <div class="stat-s">vence</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat">
+                <div class="stat-l">Garantía</div>
+                <div class="stat-v">Activa</div>
+                <div class="stat-s">hasta 2026</div>
+              </div>
+            </div>
+
+            <!-- Progress to next service -->
+            <div class="progress-card">
+              <div class="pc-h-row">
+                <div class="pc-ic">
+                  <svg viewBox="0 0 24 24"><use href="#ic-tool" /></svg>
+                </div>
+                <div style="flex: 1">
+                  <div class="pc-t">Próxima mantención</div>
+                  <div class="pc-s">Servicio 30.000 km · faltan 5.420 km</div>
+                </div>
+                <span class="chip chip-warning">Próximo</span>
+              </div>
+              <div class="pc-bar"><div class="pc-bar-fill"></div></div>
+              <div class="pc-foot">
+                <span>24.580 km</span>
+                <span>30.000 km</span>
+              </div>
+              <button
+                class="btn btn-primary btn-block btn-sm"
+                style="margin-top: 14px"
+              >
+                Agendar mantención
+              </button>
+            </div>
+
+            <!-- Action grid -->
+            <div class="sec-hdr">
+              <span class="sec-t">Acciones rápidas</span>
+            </div>
+            <div class="action-grid">
+              <div class="act-card">
+                <div class="ibx ibx-purple">
+                  <svg viewBox="0 0 24 24"><use href="#ic-cal" /></svg>
+                </div>
+                <div class="act-t">Agendar</div>
+                <div class="act-d">Reserva un servicio</div>
+              </div>
+              <div class="act-card">
+                <div class="ibx ibx-graphite">
+                  <svg viewBox="0 0 24 24"><use href="#ic-file" /></svg>
+                </div>
+                <div class="act-t">Historial</div>
+                <div class="act-d">3 servicios anteriores</div>
+              </div>
+              <div class="act-card">
+                <div class="ibx ibx-green">
+                  <svg viewBox="0 0 24 24"><use href="#ic-shield" /></svg>
+                </div>
+                <div class="act-t">Garantía</div>
+                <div class="act-d">Detalle de cobertura</div>
+              </div>
+              <div class="act-card">
+                <div class="ibx ibx-orange">
+                  <svg viewBox="0 0 24 24"><use href="#ic-wrench" /></svg>
+                </div>
+                <div class="act-t">Mi taller</div>
+                <div class="act-d">Ver estado actual</div>
+              </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="sec-hdr"><span class="sec-t">Documentos</span></div>
+            <div class="doc-list">
+              <div class="doc-row">
+                <div
+                  class="ibx ibx-blue"
+                  style="width: 32px; height: 32px; border-radius: 8px"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <use href="#ic-file" />
+                  </svg>
+                </div>
+                <div style="flex: 1">
+                  <div class="doc-t">Permiso de circulación 2026</div>
+                  <div class="doc-s">Vigente · vence 31 marzo 2026</div>
+                </div>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--text-tertiary)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="#ic-chevr" />
+                </svg>
+              </div>
+              <div class="doc-row">
+                <div
+                  class="ibx ibx-blue"
+                  style="width: 32px; height: 32px; border-radius: 8px"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <use href="#ic-file" />
+                  </svg>
+                </div>
+                <div style="flex: 1">
+                  <div class="doc-t">Revisión técnica</div>
+                  <div class="doc-s">Aprobada · marzo 2025</div>
+                </div>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--text-tertiary)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="#ic-chevr" />
+                </svg>
+              </div>
+              <div class="doc-row">
+                <div
+                  class="ibx ibx-blue"
+                  style="width: 32px; height: 32px; border-radius: 8px"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <use href="#ic-file" />
+                  </svg>
+                </div>
+                <div style="flex: 1">
+                  <div class="doc-t">SOAP 2026</div>
+                  <div class="doc-s">Pagado · venc. abril 2026</div>
+                </div>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--text-tertiary)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="#ic-chevr" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="bnav">
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-home" /></svg
+              ><span class="tab-label">Inicio</span>
+            </button>
+            <button class="tab on">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-car" /></svg
+              ><span class="tab-label">Mis Autos</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-cart" /></svg
+              ><span class="tab-label">Tienda</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-wrench" /></svg
+              ><span class="tab-label">Servicios</span>
+            </button>
+            <button class="tab">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <use href="#ic-phone" /></svg
+              ><span class="tab-label">Contactar</span>
+            </button>
+          </div>
+          <div class="home-indic"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
